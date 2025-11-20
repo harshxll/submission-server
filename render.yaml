@@ -1,0 +1,12 @@
+
+services:
+  - type: web
+    name: pecathon-submission-server
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server_submissions:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TEAM_TOKENS_JSON
+        value: "{}"
+      - key: ADMIN_TOKEN
+        value: "HARSHUL1744"
